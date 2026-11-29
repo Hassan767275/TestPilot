@@ -51,4 +51,5 @@ export interface Finding {
   severity: "none" | "low" | "medium" | "high";
   title: string;
   report: string;
+  screenshotPath: string | null,
 }

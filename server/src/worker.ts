@@ -34,17 +34,21 @@ const worker = new Worker(
           severity: response.output_parsed.severity,
           title: `Report for ${job.data.url}`,
           report: response.output_parsed.report,
+          screenshotPath:
+            typeof testResults !== "string" ? testResults.screenshotPath : null,
         };
 
         await insertFindings(finding);
 
         if (typeof testResults === "string") {
           return await updateStatus(job.data.id, "failed");
-        } else if (testResults.status !== undefined && testResults.status >= 400) {
+        } else if (testResults.status === undefined) {
+          return await updateStatus(job.data.id, "failed");
+        } else if (testResults.status >= 400) {
           return await updateStatus(job.data.id, "failed");
         }
         return await updateStatus(job.data.id, "complete");
-
+        
       } catch (error) {
         if (error instanceof Error) {
           console.log(error.message);
