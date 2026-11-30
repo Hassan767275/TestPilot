@@ -17,15 +17,17 @@ export default async function Page(props: {
   }
 
   const result = await response.json();
-  const { test_id, severity, url, report } = result.findings;
+  const { severity, url, report, screenshotPath } = result.findings;
+  const severityFormatted = severity[0].toUpperCase() + severity.slice(1)
 
   return (
     <>
       <Header />
-      <div>
-        <h1>{url}</h1>
-        <p>{severity}</p>
-        <p>{report}</p>
+      <div className="mt-20">
+        <h1 className="font-bold text-xl">Report for: <a href={url} className="font-normal text-blue-600 underline">{url}</a></h1>
+        <p className="mt-3 font-bold">Severity: {severityFormatted}</p>
+        <p className="mt-4 font-bold">Report:</p>
+        <p className="mt-2">{report}</p>
       </div>
     </>
   );

@@ -15,7 +15,7 @@ export async function insertFindings(finding: Finding) {
 export async function getFindings(test_id: string) {
   return await pool.query(
     `
-    SELECT test_id, severity, url, report
+    SELECT test_id, severity, url, report, screenshot_path AS "screenshotPath"
     FROM findings
     where test_id=$1
     `,
