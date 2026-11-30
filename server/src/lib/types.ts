@@ -49,7 +49,7 @@ export interface TestResults {
 export interface Finding {
   testId: string;
   severity: "none" | "low" | "medium" | "high";
-  title: string;
+  url: string;
   report: string;
   screenshotPath: string | null,
 }

@@ -17,14 +17,16 @@ export default async function Page(props: {
   }
 
   const result = await response.json();
-  const { test_id, severity, title, report } = result.findings;
+  const { test_id, severity, url, report } = result.findings;
 
   return (
     <>
       <Header />
-      <h1>{title} ID: {test_id}</h1>
-      <p>{severity}</p>
-      <p>{report}</p>
+      <div>
+        <h1>{url}</h1>
+        <p>{severity}</p>
+        <p>{report}</p>
+      </div>
     </>
   );
 }

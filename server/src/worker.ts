@@ -32,7 +32,7 @@ const worker = new Worker(
         const finding = {
           testId: job.data.id,
           severity: response.output_parsed.severity,
-          title: job.data.url,
+          url: job.data.url,
           report: response.output_parsed.report,
           screenshotPath:
             typeof testResults !== "string" ? testResults.screenshotPath : null,
