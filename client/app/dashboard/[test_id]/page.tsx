@@ -22,7 +22,7 @@ export default async function Page(props: {
   return (
     <>
       <Header />
-      <h1>`{title} ID: {test_id}`</h1>
+      <h1>{title} ID: {test_id}</h1>
       <p>{severity}</p>
       <p>{report}</p>
     </>
