@@ -29,7 +29,9 @@ export default async function Page(props: {
         <h1 className="font-bold text-xl">Report for: <a href={url} className="font-normal text-blue-600 underline">{url}</a></h1>
         <p className="mt-3 font-bold">Severity: {severityFormatted}</p>
         <p className="mt-4 font-bold">Report:</p>
-        <Markdown>{report}</Markdown>
+        <div className="prose prose-code:before:content-none prose-code:after:content-none">
+          <Markdown>{report}</Markdown>
+        </div>
       </div>
     </>
   );
