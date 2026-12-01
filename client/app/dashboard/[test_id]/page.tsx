@@ -1,5 +1,7 @@
 import Header from "@/app/components/header";
 import { notFound } from "next/navigation";
+import Markdown from "react-markdown";
+
 
 export default async function Page(props: {
   params: Promise<{ test_id: string }>;
@@ -27,7 +29,7 @@ export default async function Page(props: {
         <h1 className="font-bold text-xl">Report for: <a href={url} className="font-normal text-blue-600 underline">{url}</a></h1>
         <p className="mt-3 font-bold">Severity: {severityFormatted}</p>
         <p className="mt-4 font-bold">Report:</p>
-        <p className="mt-2">{report}</p>
+        <Markdown>{report}</Markdown>
       </div>
     </>
   );
