@@ -2,6 +2,8 @@ import Header from "@/app/components/header";
 import { notFound } from "next/navigation";
 import Markdown from "react-markdown";
 import Image from "next/image";
+import Zoom from "react-medium-image-zoom";
+import "react-medium-image-zoom/dist/styles.css";
 
 export default async function Page(props: {
   params: Promise<{ test_id: string }>;
@@ -33,7 +35,9 @@ export default async function Page(props: {
           <Markdown>{report}</Markdown>
         </div>
         <p className="mt-4 mb-2 font-bold">Screenshot:</p>
-        <Image src={`http://localhost:8000${screenshotPath}`} alt="Image of the tested site" width={1280} height={720}/>
+        <Zoom>
+          <Image src={`http://localhost:8000${screenshotPath}`} alt="Image of the tested site" width={1280} height={720}/>
+        </Zoom>
       </div>
     </>
   );
