@@ -26,7 +26,7 @@ export default async function Home() {
   return (
     <>
       <Header />
-      <main className="flex flex-col items-center text-center mt-5 sm:mt-15">
+      <main className="flex flex-col items-center text-center mt-5 sm:mt-15 w-full max-w-5xl mx-auto px-3">
         <h1 className="font-bold text-3xl sm:text-5xl mb-4 sm:mb-8">
           Test any web app by pasting its URL
         </h1>
@@ -34,7 +34,7 @@ export default async function Home() {
           TestPilot sends an automated browser to your site and reports what it
           finds.
         </h2>
-        <form className="px-1 w-full max-w-3xl" action={sendRequest}>
+        <form className=" w-full max-w-5xl" action={sendRequest}>
           <label
             htmlFor="url"
             className="text-left block px-2 text-[#525252] mb-2 mt-4 sm:mt-0"

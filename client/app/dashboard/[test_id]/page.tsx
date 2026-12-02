@@ -22,13 +22,18 @@ export default async function Page(props: {
 
   const result = await response.json();
   const { severity, url, report, screenshotPath } = result.findings;
-  const severityFormatted = severity[0].toUpperCase() + severity.slice(1)
+  const severityFormatted = severity[0].toUpperCase() + severity.slice(1);
 
   return (
     <>
       <Header />
-      <div className="mt-20">
-        <h1 className="font-bold text-xl">Report for: <a href={url} className="font-normal text-blue-600 underline">{url}</a></h1>
+      <div className="mt-20 max-w-5xl w-full mx-auto px-3 ">
+        <h1 className="font-bold text-xl">
+          Report for:{" "}
+          <a href={url} className="font-normal text-blue-600 underline">
+            {url}
+          </a>
+        </h1>
         <p className="mt-3 font-bold">Severity: {severityFormatted}</p>
         <p className="mt-4 font-bold">Report:</p>
         <div className="prose prose-code:before:content-none prose-code:after:content-none">
@@ -36,7 +41,12 @@ export default async function Page(props: {
         </div>
         <p className="mt-4 mb-2 font-bold">Screenshot:</p>
         <Zoom>
-          <Image src={`http://localhost:8000${screenshotPath}`} alt="Image of the tested site" width={1280} height={720}/>
+          <Image
+            src={`http://localhost:8000${screenshotPath}`}
+            alt="Image of the tested site"
+            width={1280}
+            height={720}
+          />
         </Zoom>
       </div>
     </>

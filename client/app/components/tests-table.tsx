@@ -41,7 +41,7 @@ export default function TestTable({ data }: { data: DataList }) {
   });
 
   return (
-    <div className="w-full max-w-3xl px-1 mb-5">
+    <div className="w-full max-w-5xl px-1 mb-5">
       <Table>
         <TableCaption className="text-[#525252] text-left font-bold text-lg caption-top">
           TESTS
