@@ -100,7 +100,7 @@ export async function testSite(row: Data) {
       pageErrors,
       failedRequests,
       badResponses,
-      screenshotPath: path,
+      screenshotPath: `/screenshots/${row.id}.png`,
     };
 
     return testResults;

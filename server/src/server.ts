@@ -1,12 +1,14 @@
 import "dotenv/config";
 import express from "express";
 import testsRouter from "./routes/testsRouter";
+import path from "node:path";
 
 const app = express();
 
 const PORT = process.env.PORT;
 
 app.use(express.json());
+app.use("/screenshots", express.static(path.join(__dirname, "../../shared/screenshots")))
 
 app.get("/", (req, res) => {
   console.log("got the request from frontend");
