@@ -39,15 +39,18 @@ export default async function Page(props: {
         <div className="prose prose-code:before:content-none prose-code:after:content-none">
           <Markdown>{report}</Markdown>
         </div>
-        <p className="mt-4 mb-2 font-bold">Screenshot:</p>
-        <Zoom>
-          <Image
-            src={`http://localhost:8000${screenshotPath}`}
-            alt="Image of the tested site"
-            width={1280}
-            height={720}
-          />
-        </Zoom>
+        {screenshotPath && <div>
+          <p className="mt-4 mb-2 font-bold">Screenshot:</p>
+          <Zoom>
+            <Image
+              src={`http://localhost:8000${screenshotPath}`}
+              alt="Image of the tested site"
+              className="pb-5"
+              width={1280}
+              height={720}
+            />
+          </Zoom>
+        </div>}
       </div>
     </>
   );
