@@ -8,7 +8,7 @@ import { generateReport } from "./generateReport";
 
 const connection = new IORedis({ maxRetriesPerRequest: null });
 
-const worker = new Worker(
+new Worker(
   "tests",
   async (job) => {
     const testResults = await testSite(job.data);
