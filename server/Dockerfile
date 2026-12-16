@@ -1,12 +1,15 @@
 FROM node:24.21.0-slim AS build
 WORKDIR /app
-COPY package*.json ./
+COPY server/package*.json ./server/
+WORKDIR /app/server
 RUN npm ci
-COPY . .
+COPY ./server ./
+COPY ./shared /app/shared/
 RUN npm run build
 FROM node:24.21.0-slim
 WORKDIR /app
-COPY package*.json ./
+COPY server/package*.json ./server/
+WORKDIR /app/server
 RUN npm ci --omit=dev
-COPY --from=build /app/dist ./dist
+COPY --from=build /app/server/dist ./dist
 CMD [ "node", "./dist/index.js" ]
