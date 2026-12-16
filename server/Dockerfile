@@ -12,4 +12,4 @@ COPY server/package*.json ./server/
 WORKDIR /app/server
 RUN npm ci --omit=dev
 COPY --from=build /app/server/dist ./dist
-CMD [ "node", "./dist/index.js" ]
+CMD [ "node", "./dist/server.js" ]
