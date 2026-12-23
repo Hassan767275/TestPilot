@@ -6,7 +6,10 @@ import { updateStatus } from "./db/testsTable";
 import { insertFindings } from "./db/findingsTable";
 import { generateReport } from "./generateReport";
 
-const connection = new IORedis({ maxRetriesPerRequest: null });
+const connection = new IORedis({
+  host: process.env.REDIS_HOST ?? "localhost",
+  maxRetriesPerRequest: null,
+});
 
 new Worker(
   "tests",
@@ -48,7 +51,6 @@ new Worker(
           return await updateStatus(job.data.id, "failed");
         }
         return await updateStatus(job.data.id, "complete");
-        
       } catch (error) {
         if (error instanceof Error) {
           console.log(error.message);
