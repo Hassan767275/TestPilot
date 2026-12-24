@@ -1,0 +1,13 @@
+services:
+  testpilot-server:
+    build:
+      context: .
+      dockerfile: server/Dockerfile
+    ports:
+      - "8000:8000"
+    environment:
+      - REDIS_HOST=redis
+    env_file:
+      - ./server/.env
+  redis:
+    image: redis:7-alpine
