@@ -13,6 +13,16 @@ services:
       - shared_volume:/app/shared/screenshots
   redis:
     image: redis:7-alpine
-
+  testpilot-worker:
+    build:
+      context: .
+      dockerfile: server/Dockerfile.worker
+    environment:
+      - REDIS_HOST=redis
+    env_file:
+      - ./server/.env
+    volumes:
+      - shared_volume:/app/shared/screenshots
+    shm_size: "1gb"
 volumes:
   shared_volume:
