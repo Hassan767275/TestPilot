@@ -2,12 +2,18 @@ import Header from "./components/header";
 import { createTest } from "./lib/api";
 import TestTable from "./components/tests-table";
 import { revalidatePath } from "next/cache";
+import { headers } from "next/headers";
 
 export default async function Home() {
   async function sendRequest(formData: FormData) {
     "use server";
+    const h = await headers()
+
+    const forwarded = h.get("x-forwarded-for") ?? ""
+    const clientIp = forwarded.split(",")[0].trim() || "unknown"
+
     const url = formData.get("url") as string;
-    const response = await createTest(url);
+    const response = await createTest(url, clientIp);
 
     if (response.status === 500) {
       throw new Error("Unable to create test")
