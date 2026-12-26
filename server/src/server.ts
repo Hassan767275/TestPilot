@@ -2,6 +2,7 @@ import "dotenv/config";
 import express from "express";
 import testsRouter from "./routes/testsRouter";
 import path from "node:path";
+import requireInternalSecret from "./middleware/requireInternalSecret";
 
 const app = express();
 
@@ -15,7 +16,7 @@ app.get("/", (req, res) => {
   return res.status(200).json({ message: "request recieved" });
 });
 
-app.use("/api/tests", testsRouter);
+app.use("/api/tests", requireInternalSecret ,testsRouter);
 
 app.listen(PORT, () => {
   console.log(`Server is listening on port ${PORT}`);
