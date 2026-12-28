@@ -22,7 +22,7 @@ export default async function Home() {
     revalidatePath('/')
   }
 
-  const response = await fetch("http://localhost:8000/api/tests");
+  const response = await fetch("http://localhost:8000/api/tests"); // make sure to pass in secret and ip to endpoint
   if (response.status === 500) {
     throw new Error("Unable to fetch data")
   }

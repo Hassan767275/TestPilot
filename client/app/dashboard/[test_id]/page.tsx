@@ -11,7 +11,7 @@ export default async function Page(props: {
   const params = await props.params;
   const id = params.test_id;
 
-  const response = await fetch(`http://localhost:8000/api/tests/${id}/results`);
+  const response = await fetch(`http://localhost:8000/api/tests/${id}/results`); // make sure to pass in secret and ip to endpoint
 
   if (response.status === 404 || response.status === 400) {
     notFound();
