@@ -13,4 +13,13 @@ export async function createTest(url: string, clientIp: string) {
   });
   return response;
 }
-// ensure that other functions that make requests to backend also pass in the ip and secret
+
+export async function getTestResults(id: string, clientIp: string) {
+  return await fetch(`http://localhost:8000/api/tests/${id}/results`, {
+    method: "GET",
+    headers: {
+      "x-client-ip": clientIp,
+      "x-internal-secret": process.env.INTERNAL_API_SECRET!
+    }
+  });
+}

@@ -5,6 +5,7 @@ import Image from "next/image";
 import Zoom from "react-medium-image-zoom";
 import "react-medium-image-zoom/dist/styles.css";
 import getClientIp from "@/app/lib/get-client-ip";
+import { getTestResults } from "@/app/lib/api";
 
 export default async function Page(props: {
   params: Promise<{ test_id: string }>;
@@ -13,13 +14,7 @@ export default async function Page(props: {
   const id = params.test_id;
 
   const clientIP = await getClientIp()
-  const response = await fetch(`http://localhost:8000/api/tests/${id}/results`, {
-    method: "GET",
-    headers: {
-      "x-client-ip": clientIP,
-      "x-internal-secret": process.env.INTERNAL_API_SECRET!
-    }
-  }); // make sure to pass in secret and ip to endpoint
+  const response = await getTestResults(id, clientIP)
 
   if (response.status === 404 || response.status === 400) {
     notFound();
