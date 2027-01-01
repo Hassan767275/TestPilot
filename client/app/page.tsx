@@ -22,7 +22,6 @@ export default async function Home() {
   const response = await fetch("http://localhost:8000/api/tests", {
     method: "GET",
     headers: {
-      "content-type": "application/json",
       "x-client-ip": clientIp,
       "x-internal-secret": process.env.INTERNAL_API_SECRET!
     }
