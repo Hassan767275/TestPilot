@@ -2,7 +2,7 @@ import Header from "./components/header";
 import { createTest } from "./lib/api";
 import TestTable from "./components/tests-table";
 import { revalidatePath } from "next/cache";
-import { headers } from "next/headers";
+import getClientIp from "./lib/get-client-ip";
 
 export default async function Home() {
   async function sendRequest(formData: FormData) {
@@ -18,15 +18,6 @@ export default async function Home() {
     revalidatePath('/')
   }
 
-  async function getClientIp() {
-    const h = await headers()
-
-    const forwarded = h.get("x-forwarded-for") ?? ""
-    const clientIp = forwarded.split(",")[0].trim() || "unknown"
-    return clientIp
-  }
-
-
   const clientIp = await getClientIp()
   const response = await fetch("http://localhost:8000/api/tests", {
     method: "GET",
@@ -35,7 +26,7 @@ export default async function Home() {
       "x-client-ip": clientIp,
       "x-internal-secret": process.env.INTERNAL_API_SECRET!
     }
-  }); // make sure to pass in secret and ip to endpoint
+  });
   if (response.status === 500) {
     throw new Error("Unable to fetch data")
   }
