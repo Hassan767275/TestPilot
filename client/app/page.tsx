@@ -1,5 +1,5 @@
 import Header from "./components/header";
-import { createTest } from "./lib/api";
+import { createTest, getTests } from "./lib/api";
 import TestTable from "./components/tests-table";
 import { revalidatePath } from "next/cache";
 import getClientIp from "./lib/get-client-ip";
@@ -19,13 +19,8 @@ export default async function Home() {
   }
 
   const clientIp = await getClientIp()
-  const response = await fetch("http://localhost:8000/api/tests", {
-    method: "GET",
-    headers: {
-      "x-client-ip": clientIp,
-      "x-internal-secret": process.env.INTERNAL_API_SECRET!
-    }
-  });
+  const response = await getTests(clientIp)
+  
   if (response.status === 500) {
     throw new Error("Unable to fetch data")
   }
