@@ -4,6 +4,7 @@ import Markdown from "react-markdown";
 import Image from "next/image";
 import Zoom from "react-medium-image-zoom";
 import "react-medium-image-zoom/dist/styles.css";
+import getClientIp from "@/app/lib/get-client-ip";
 
 export default async function Page(props: {
   params: Promise<{ test_id: string }>;
@@ -11,7 +12,14 @@ export default async function Page(props: {
   const params = await props.params;
   const id = params.test_id;
 
-  const response = await fetch(`http://localhost:8000/api/tests/${id}/results`); // make sure to pass in secret and ip to endpoint
+  const clientIP = await getClientIp()
+  const response = await fetch(`http://localhost:8000/api/tests/${id}/results`, {
+    method: "GET",
+    headers: {
+      "x-client-ip": clientIP,
+      "x-internal-secret": process.env.INTERNAL_API_SECRET!
+    }
+  }); // make sure to pass in secret and ip to endpoint
 
   if (response.status === 404 || response.status === 400) {
     notFound();
