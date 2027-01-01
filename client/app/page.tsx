@@ -7,11 +7,7 @@ import { headers } from "next/headers";
 export default async function Home() {
   async function sendRequest(formData: FormData) {
     "use server";
-    const h = await headers()
-
-    const forwarded = h.get("x-forwarded-for") ?? ""
-    const clientIp = forwarded.split(",")[0].trim() || "unknown"
-
+    const clientIp = await getClientIp()
     const url = formData.get("url") as string;
     const response = await createTest(url, clientIp);
 
@@ -22,13 +18,30 @@ export default async function Home() {
     revalidatePath('/')
   }
 
-  const response = await fetch("http://localhost:8000/api/tests"); // make sure to pass in secret and ip to endpoint
+  async function getClientIp() {
+    const h = await headers()
+
+    const forwarded = h.get("x-forwarded-for") ?? ""
+    const clientIp = forwarded.split(",")[0].trim() || "unknown"
+    return clientIp
+  }
+
+
+  const clientIp = await getClientIp()
+  const response = await fetch("http://localhost:8000/api/tests", {
+    method: "GET",
+    headers: {
+      "content-type": "application/json",
+      "x-client-ip": clientIp,
+      "x-internal-secret": process.env.INTERNAL_API_SECRET!
+    }
+  }); // make sure to pass in secret and ip to endpoint
   if (response.status === 500) {
     throw new Error("Unable to fetch data")
   }
 
   const { data } = await response.json();
-
+  console.log(data)
   return (
     <>
       <Header />
